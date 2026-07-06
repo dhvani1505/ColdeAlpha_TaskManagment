@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            color: #2563eb;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #e8f0ff;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 700px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 2px solid #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Task Management</h2>
+        <a href="profile.html">👤 Profile</a>
+        <a href="tasks.html">📋 Tasks</a>
+        <a href="logout.html">🚪 Logout</a>
+    </div>
+
+    <div class="main">
+        <h2>My Profile</h2>
+
+        <div class="card">
+
+            <img id="profileImage" src="https://via.placeholder.com/100">
+
+            <label>Full Name</label>
+            <input type="text" id="fullName" disabled>
+
+            <label>Gender</label>
+            <input type="text" id="gender" disabled>
+
+            <label>Address</label>
+            <input type="text" id="address">
+
+            <label>University Name</label>
+            <input type="text" id="universityName">
+
+            <label>City</label>
+            <input type="text" id="city">
+
+            <label>Guardian Name</label>
+            <input type="text" id="guardianName">
+
+            <label>Guardian Phone Number</label>
+            <input type="text" id="guardianPhoneNumber">
+
+            <label>Personal Mobile Number</label>
+            <input type="text" id="personalMobileNumber">
+
+            <button onclick="updateProfile()">Update Profile</button>
+
+        </div>
+    </div>
+
+    <script src="profile.js">
+
+    </script>
+
+</body>
+
+</html>

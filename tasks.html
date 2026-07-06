@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+
+    <style>
+        .main {
+            flex: 1;
+            padding: 30px;
+            width: calc(100% - 230px);
+        }
+
+        .card,
+        .task {
+            max-width: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            width: calc(100% - 230px);
+        }
+
+        .card,
+        .task {
+            max-width: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .task {
+            position: relative;
+            padding: 25px 130px 25px 28px;
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 22px;
+            right: 25px;
+            background: #2563eb;
+            padding: 10px 18px;
+            border-radius: 10px;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .task {
+            position: relative;
+            padding: 25px 130px 25px 28px;
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 22px;
+            right: 25px;
+            background: #2563eb;
+            padding: 10px 18px;
+            border-radius: 10px;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #ddd;
+            padding: 25px 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar h2 {
+            color: #2563eb;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            padding: 13px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background: #e8f0ff;
+            color: #2563eb;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .main h2 {
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            max-width: 750px;
+        }
+
+        .card h3 {
+            color: #2563eb;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 12px;
+            color: #333;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0 15px;
+            border: 1px solid #cfd7e6;
+            border-radius: 10px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .card button {
+            display: block;
+            margin: 20px auto 0;
+            min-width: 180px;
+        }
+
+        .task {
+            background: white;
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            max-width: 750px;
+            position: relative;
+            border-left: 5px solid #2563eb;
+            transition: 0.3s;
+        }
+
+        .task {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            max-width: 750px;
+            position: relative;
+            border-left: 5px solid #2563eb;
+            transition: 0.3s;
+        }
+
+        .task:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .task h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #1e40af;
+            font-size: 21px;
+            padding-right: 90px;
+        }
+
+        .task p {
+            margin: 10px 0;
+            font-size: 15px;
+            color: #444;
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: #d97706;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>Task Management</h2>
+
+        <a href="profile.html">👤 Profile</a>
+
+        <a href="tasks.html">📋 Tasks</a>
+
+        <a href="logout.html">🚪 Logout</a>
+    </div>
+
+    <div class="main">
+
+
+        <h2>Task Manager</h2>
+
+
+
+        <div class="card">
+
+            <h3 id="formTitle">Create Task</h3>
+
+            <input type="hidden" id="taskId">
+
+            <label>Task Title</label>
+            <input type="text" id="title" placeholder="Enter task title">
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Enter task description"></textarea>
+
+            <label>Priority</label>
+            <select id="priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <label id="statusLabel" style="display:none;">Status</label>
+            <select id="status" style="display:none;">
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <button id="taskBtn" onclick="createTask()">
+                Create Task
+            </button>
+
+        </div>
+        <div class="card">
+            <h3>Filter Tasks</h3>
+
+            <select id="filterPriority" onchange="loadTasks()">
+                <option value="">All Tasks</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+        <div id="tasks"></div>
+    </div>
+    <script src="tasks.js">
+
+    </script>
+
+</body>
+
+</html>
